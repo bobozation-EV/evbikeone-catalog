@@ -208,6 +208,7 @@ const FINANCE={
 /* ราคา: reg = ราคาปกติ, ev = ราคา EV3.5 (ลดจากภาครัฐ 10,000), ctp = ราคาช่วยไทยพลัส (ลด 17,000)
    ที่มา: ตารางราคาช่วยไทยพลัส + โบรชัวร์ DECO ในโฟลเดอร์ Catalog
    สี: [ชื่อ, สี, สีที่สอง(ถ้าเป็นสองโทน)|null, [รูปแยกสี]] ไม่มีรูป = ใช้รูปจากโบรชัวร์ */
+const SHOW_PERKS=false; // กล่อง "จุดเด่นจาก DECO" ในหน้ารุ่น: true = แสดง, false = ซ่อน
 const VIEW={fl:'มุมหน้าซ้าย',l:'ด้านข้างซ้าย',fr:'มุมหน้าขวา',r:'ด้านข้างขวา',rl:'มุมหลังซ้าย',f:'ด้านหน้า',b:'ด้านหลัง'};
 const ph=(m,c,v)=>v.map(x=>`img/${m}-${c}-${x}.webp`);
 const STD=['CBS','BMS มาตรฐาน UNR136','กันน้ำ IP67','Smart Key','Smart Display','ไฟ LED'];
@@ -358,7 +359,7 @@ function detail(m){
     <div class="seg" role="group" aria-label="จำนวนงวด">${FINANCE.terms.map(t=>`<button data-n="${t}" aria-pressed="${t===n}">${t} เดือน<br><small>${FINANCE.rates[t]}%/เดือน</small></button>`).join('')}</div>
     <div class="res" aria-live="polite"><small>ผ่อนต่อเดือน</small><div class="big" id="per"></div><small id="perSub"></small></div>
     <p class="how" id="how"></p><p class="how"><b>ดาวน์ขั้นต่ำขึ้นกับไฟแนนซ์อนุมัติ</b></p></div>
-   <div class="box"><h3>จุดเด่นจาก DECO</h3><div class="perks"><div><b>5 ปี</b><span>รับประกันสูงสุด</span></div><div><b>จดทะเบียน</b><span>ขับบนถนนทั่วไทย</span></div><div><b>0%</b><span>ดาวน์เริ่มต้น</span></div></div></div>
+   ${SHOW_PERKS?`<div class="box"><h3>จุดเด่นจาก DECO</h3><div class="perks"><div><b>5 ปี</b><span>รับประกันสูงสุด</span></div><div><b>จดทะเบียน</b><span>ขับบนถนนทั่วไทย</span></div><div><b>0%</b><span>ดาวน์เริ่มต้น</span></div></div></div>`:''}
    <div class="box"><h3 id="specH">สเปก${m.vars[p.vi].n?' '+esc(m.vars[p.vi].n):''}</h3><div id="spec">${specTable(m,p.vi)}</div><h3 style="margin-top:14px">ระบบและความปลอดภัย</h3><div class="chips">${m.feat.map(f=>`<span>${esc(f)}</span>`).join('')}</div></div>
    <div class="row"><a class="btn line" href="https://line.me/R/ti/p/${encodeURIComponent(SHOP.line)}">สอบถามทาง LINE</a><button class="btn ghost" data-cmp="${key}" id="cmpBtn" aria-pressed="${on}">${on?'✓ เลือกแล้ว':'+ เปรียบเทียบ'}</button></div>
   </div></div></div>${shop()}`;
