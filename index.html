@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EV Bike One DECO</title>
+<meta name="claude:search" content="แคตตาล็อกมอเตอร์ไซค์ไฟฟ้า DECO 10 รุ่นของร้าน EV Bike One บ้านโป่ง ราชบุรี สำหรับเปิดบนมือถือ ดูรูปจริง ราคาปกติ ราคา EV3.5 ราคาช่วยไทยพลัส เลือกสีและรุ่น Standard หรือ Plus คำนวณค่างวด 24 หรือ 36 เดือน เปรียบเทียบได้ทีละ 2 รุ่น และกดโทรหาเซลล์หรือทัก LINE ได้ หน้าตาเหมือนโชว์รูมออนไลน์หรือโบรชัวร์รถ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday retail, friendly and clear, like the shop's own showroom brochure
+   IDEA the DECO price brochure: real bike photo, struck-out price, green "ช่วยไทยพลัส" tag
+   PICTURE real product photos per colour in a swipeable gallery; brochure photo where no studio shot exists
+   COLOUR white ground, shop red (staff polo) as header, brochure green for the subsidised price
+   TYPE Kanit display + IBM Plex Sans Thai text
+   LAYOUT phone first, one column; detail page puts gallery beside price + calculator above 900px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121014);--ink:light-dark(#16131a,#f3eff4);--mut:light-dark(#5f5a66,#aaa3b0);--line:light-dark(#e7e3ea,#2e2833);--card:light-dark(#f6f4f7,#1c1820);--red:light-dark(#d4161f,#ff4a52);--redD:light-dark(#a80f17,#c4141c);--grn:#1f9d47;--grnInk:#ffffff;--pbg:light-dark(#eceef3,#24202a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip;padding-bottom:90px}
+h1,h2,h3{font-family:Kanit,"IBM Plex Sans Thai",sans-serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--grn);outline-offset:2px}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(16px,4vw)}
+.top{position:sticky;top:0;z-index:5;background:var(--red);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:58px}
+.brand{font-family:Kanit,sans-serif;font-weight:600;font-size:20px;text-decoration:none;white-space:nowrap}
+.brand small{font-weight:500;opacity:.85;font-size:14px;margin-left:6px}
+.top .sp{flex:1}
+.pill{background:rgba(255,255,255,.18);border:0;border-radius:999px;padding:8px 14px;min-height:40px;color:#fff;text-decoration:none;font-size:15px;white-space:nowrap;display:inline-flex;align-items:center}
+.hero{background:var(--red);color:#fff;padding:6px 0 22px}
+.hero h1{font-size:clamp(28px,6vw,44px)}
+.hero p{margin:6px 0 0;opacity:.92;max-width:62ch}
+.tier{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:rgba(0,0,0,.18);border-radius:14px;padding:4px;margin-top:14px;max-width:520px}
+.tier button{border:0;background:transparent;color:#fff;border-radius:11px;min-height:46px;font-weight:600;line-height:1.2;padding:4px 8px}
+.tier button small{display:block;font-weight:400;font-size:13px;opacity:.9}
+.tier button[aria-pressed=true]{background:#fff;color:var(--redD)}
+.box .tier,.cmp .tier{background:var(--pbg);margin:0 0 12px}
+.box .tier button,.cmp .tier button{color:var(--ink)}
+.box .tier button[aria-pressed=true],.cmp .tier button[aria-pressed=true]{background:var(--grn);color:#fff}
+.note{font-size:13px;color:var(--mut);margin:10px 0 0}
+.hero .note{color:#fff;opacity:.85}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px;padding:20px 0}
+.card{background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
+.card .pic{display:block;aspect-ratio:4/3;background:var(--pbg);text-decoration:none;overflow:hidden}
+.card .pic img{width:100%;height:100%}
+.fit{object-fit:contain}.cov{object-fit:cover;object-position:right center}
+.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h2{font-size:24px}
+.type{font-size:14px;color:var(--mut)}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots i{width:16px;height:16px;border-radius:50%;border:1px solid var(--line)}
+.price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.lbl{font-size:13px;color:var(--mut);white-space:nowrap}
+.full{font-family:Kanit,sans-serif;font-size:24px;white-space:nowrap}
+.was{text-decoration:line-through;color:var(--mut);font-size:14px;white-space:nowrap}
+.mon{display:inline-flex;align-items:baseline;gap:6px;background:var(--grn);color:var(--grnInk);border-radius:10px;padding:4px 10px;width:max-content;max-width:100%;flex-wrap:wrap}
+.mon b{font-family:Kanit,sans-serif;font-size:20px;white-space:nowrap}
+.mon span{font-size:13px}
+.row{display:flex;gap:8px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+.btn{flex:1;min-height:44px;border-radius:12px;border:0;background:var(--red);color:#fff;font-weight:600;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:0 14px;white-space:nowrap;gap:6px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost[aria-pressed=true]{border-color:var(--grn);color:var(--grn);background:color-mix(in srgb,var(--grn) 10%,transparent)}
+.det{display:grid;gap:22px;padding:18px 0 10px}
+@media(min-width:900px){.det{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}.stick{position:sticky;top:74px}}
+.gal{position:relative;border-radius:22px;background:var(--pbg);overflow:hidden}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track img{flex:0 0 100%;width:100%;aspect-ratio:4/3;scroll-snap-align:center}
+.gnav{position:absolute;top:42%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:#16131a;font-size:24px;line-height:1}
+.gnav.p{left:8px}.gnav.n{right:8px}
+.gcap{display:flex;justify-content:space-between;gap:10px;padding:8px 16px 12px;font-size:14px;flex-wrap:wrap}
+.gcap b{font-weight:600}
+.gdots{display:flex;gap:5px;align-items:center}
+.gdots i{width:7px;height:7px;border-radius:50%;background:var(--mut);opacity:.4}
+.gdots i.on{opacity:1;background:var(--red)}
+.sw{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 2px}
+.sw button{width:48px;height:48px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1.5px var(--line);padding:0}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--red)}
+.varsel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.varsel button{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;min-height:52px;font-weight:600;line-height:1.2;padding:6px}
+.varsel button small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+.varsel button[aria-pressed=true]{border-color:var(--red);background:color-mix(in srgb,var(--red) 8%,var(--bg))}
+.det h1{font-size:clamp(32px,6vw,48px)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.box h3{font-size:19px;margin-bottom:10px}
+.pp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:baseline;margin:0}
+.pp dt{color:var(--mut)}
+.pp dd{margin:0;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pp .net{font-family:Kanit,sans-serif;font-size:clamp(22px,6.5vw,28px);color:var(--grn)}
+.pp .disc{color:var(--grn)}
+.calc label{display:flex;justify-content:space-between;gap:10px;font-weight:600;margin-top:6px;flex-wrap:wrap}
+.calc label span{font-weight:400;color:var(--mut);font-size:14px}
+.dn{display:flex;gap:8px;align-items:center;margin:8px 0}
+.dn input{width:9em;font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+input[type=range]{width:100%;accent-color:var(--red);height:32px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:4px;margin:8px 0 14px}
+.seg button{border:0;background:transparent;border-radius:9px;min-height:44px;font-weight:600;line-height:1.25;padding:4px}
+.seg small{font-weight:400;font-size:13px}
+.seg button[aria-pressed=true]{background:var(--red);color:#fff}
+.res{background:var(--grn);color:var(--grnInk);border-radius:14px;padding:12px 16px}
+.res .big{font-family:Kanit,sans-serif;font-size:clamp(34px,8vw,46px);line-height:1.1;white-space:nowrap}
+.res small{display:block;font-size:13px;opacity:.95}
+.how{font-size:14px;color:var(--mut);margin:10px 0 0}
+.how b{color:var(--ink);font-weight:600;white-space:nowrap}
+.spec{width:100%;border-collapse:collapse}
+.spec th,.spec td{padding:9px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.spec th{font-weight:400;color:var(--mut);width:44%}
+.spec td{font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:14px}
+.perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.perks div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 4px}
+.perks b{display:block;font-family:Kanit,sans-serif;font-size:16px;white-space:nowrap;color:var(--red)}
+.perks span{font-size:13px;color:var(--mut)}
+.stack{display:grid;gap:16px}
+.shop{background:var(--card);border-top:1px solid var(--line);margin-top:24px;padding:26px 0 30px}
+.shop h2{font-size:clamp(24px,5vw,32px)}
+.shop .sub{color:var(--mut);margin:4px 0 16px}
+.sales{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.sale{display:flex;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:10px;text-decoration:none}
+.sale img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
+.sale .ic{width:64px;height:64px;border-radius:50%;flex:none;background:var(--red);color:#fff;display:grid;place-items:center;font-family:Kanit,sans-serif;font-size:15px}
+.sale b{display:block;font-size:17px}
+.sale span{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mut)}
+.sale em{margin-left:auto;font-style:normal;background:var(--red);color:#fff;border-radius:10px;padding:8px 12px;font-weight:600;white-space:nowrap}
+.shopact{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.btn.line{background:#06c755}
+.btn.map{background:var(--ink);color:var(--bg)}
+.addr{display:grid;gap:6px;font-size:15px}
+.addr p{margin:0}
+.cmpbar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--ink);color:var(--bg);padding:10px max(16px,4vw) calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;align-items:center;transform:translateY(110%);transition:transform .25s}
+.cmpbar.on{transform:none}
+.cmpbar p{margin:0;flex:1;font-size:15px}
+.cmpbar .btn{flex:none;background:var(--grn)}
+.cmpbar .x{background:transparent;border:1px solid currentColor;color:inherit;border-radius:10px;min-height:44px;padding:0 12px}
+.cmp{padding:18px 0}
+.cmp h1{font-size:clamp(28px,6vw,40px);margin-bottom:10px}
+.cmphead{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;position:sticky;top:58px;background:var(--bg);padding:8px 0;z-index:2}
+.cmphead a{background:var(--pbg);border-radius:14px;text-decoration:none;padding-bottom:8px;text-align:center;overflow:hidden}
+.cmphead img{width:100%;aspect-ratio:4/3}
+.cmphead b{font-family:Kanit,sans-serif;font-size:19px;display:block}
+.ct{width:100%;border-collapse:collapse;table-layout:fixed}
+.ct td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top;width:50%;text-align:center}
+.ct tr.lab td{padding:14px 0 2px;border:0;color:var(--mut);font-size:14px}
+.ct td.w{color:var(--grn);font-weight:600}
+.empty{padding:40px 0;text-align:center;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="#home">EV Bike One<small>DECO</small></a><span class="sp"></span><span id="topR"></span><button class="pill" id="goShop">ติดต่อร้าน</button></div></header>
+<main id="app"><div class="wrap"><p class="empty">กำลังโหลด…</p></div></main>
+<div class="cmpbar" id="cmpbar" role="region" aria-label="เปรียบเทียบ"><p id="cmptxt"></p><button class="x" id="cmpclr">ล้าง</button><a class="btn" href="#compare" id="cmpgo">เปรียบเทียบ</a></div>
+<script>
+{
+/* ================================================================
+   ข้อมูลร้าน — แก้ตรงนี้ที่เดียว
+   ================================================================ */
+const SHOP={
+  name:'EV Bike One',
+  line:'@evbikeone',
+  map:'https://maps.app.goo.gl/D8UKgxZcp5PSh3Xt6',
+  address:'2/180 ถนนแสงชูโต ต.บ้านโป่ง อ.บ้านโป่ง จ.ราชบุรี 70110',
+  hours:'เปิดทุกวัน จันทร์ถึงอาทิตย์ 8:30 ถึง 17:30 น.',
+  testRide:'ทดลองขับได้ที่ร้าน',
+  sales:[
+    {name:'เซลล์แนน',tel:'092-3261688',img:'img/sale-naen.jpg'},
+    {name:'เซลล์ชะเอม',tel:'064-5461688',img:'img/sale-chaem.jpg'},
+    {name:'เซลล์พอน',tel:'090-2261688',img:'img/sale-porn.jpg'},
+    {name:'ศูนย์กลาง',tel:'093-5391688',img:''},
+  ],
+};
+const FINANCE={
+  rates:{24:1.07,36:1.09}, // % ต่อเดือน flat คิดจากยอดจัดทั้งก้อน ไม่บวก VAT
+  terms:[24,36],
+  startDown:0,             // เงินดาวน์ที่ใช้คิด "ผ่อนเริ่มต้น" บนการ์ด
+};
+/* ราคา: reg = ราคาปกติ, ev = ราคา EV3.5 (ลดจากภาครัฐ 10,000), ctp = ราคาช่วยไทยพลัส (ลด 17,000)
+   ที่มา: ตารางราคาช่วยไทยพลัส + โบรชัวร์ DECO ในโฟลเดอร์ Catalog
+   สี: [ชื่อ, สี, สีที่สอง(ถ้าเป็นสองโทน)|null, [รูปแยกสี]] ไม่มีรูป = ใช้รูปจากโบรชัวร์ */
+const VIEW={fl:'มุมหน้าซ้าย',l:'ด้านข้างซ้าย',fr:'มุมหน้าขวา',r:'ด้านข้างขวา',rl:'มุมหลังซ้าย',f:'ด้านหน้า',b:'ด้านหลัง'};
+const ph=(m,c,v)=>v.map(x=>`img/${m}-${c}-${x}.webp`);
+const STD=['CBS','BMS มาตรฐาน UNR136','กันน้ำ IP67','Smart Key','Smart Display','ไฟ LED'];
+const NFC=['CBS','BMS มาตรฐาน UNR136','กันน้ำ IP67','Smart Key + NFC','Smart Display','ไฟ LED'];
+const sp=(mo,pk,bat,top,rng)=>({'มอเตอร์':mo,'กำลังสูงสุด':pk,'แบตเตอรี่':bat,'ความเร็วสูงสุด':top+' กม./ชม.','วิ่งได้สูงสุด':rng+' กม.'});
+const MODELS=[
+ {id:'rz5',name:'RZ5',type:'สปอร์ตทัวริ่ง',brochure:'img/b-rz5.jpg',
+  colors:[['Glacier White','#f2f3f5',null,ph('rz5','glacier-white',['fl','l','fr','r','f','b'])],['Misty Gray','#c9d6e8',null,ph('rz5','misty-gray',['fl','l','r','rl','f','b'])],['Obsidian Black','#15171c',null,ph('rz5','obsidian-black',['fl','l','fr','r','f','b'])]],
+  vars:[{n:'',reg:74600,ev:63900,ctp:46900,spec:sp('4,000 W','10,800 W','73V 55Ah',110,130)}],
+  common:{'เวลาชาร์จ':'4 ชม.','เบรก':'ดิสก์หน้าหลัง ระบบ CBS','ล้อและยาง':'120/70-13','รับน้ำหนัก':'200 กก.'},
+  feat:['CBS','BMS มาตรฐาน UNR136','กันน้ำ IP67','Remote Key','จอ TFT เชื่อมมือถือ','ไฟ LED','HHC ช่วยหยุดรถบนทางลาดชัน','TCS ป้องกันล้อหลังลื่น','ลำโพงในตัว']},
+ {id:'s45',name:'S45',type:'มอเตอร์ไซค์ไฟฟ้า',brochure:'img/b-s45.jpg',
+  colors:[['Ash Green (เขียว)','#7f8c88',null,ph('s45','ash-green',["fl", "l", "fr", "r", "f"])],['Arctic White (ขาว)','#f2f2ef',null,ph('s45','arctic-white',["fl", "l", "fr", "r", "f", "b"])],['Black Thunder (ดำ) Limited','#16171b',null,ph('s45','black-thunder',["fl", "l", "fr", "r", "f", "b"])]],
+  vars:[{n:'Standard',reg:92200,ev:75200,ctp:58200,spec:sp('4,500 W','7,500 W','72V 30Ah',95,70)},
+        {n:'Plus',reg:110500,ev:93500,ctp:76500,spec:sp('4,500 W','7,500 W','72V 60Ah (30Ah x 2)',120,140)}],
+  common:{'รับน้ำหนัก':'200 กก.'},feat:NFC},
+ {id:'susu',name:'Susu',type:'มอเตอร์ไซค์ไฟฟ้าอเนกประสงค์',brochure:'img/b-susu.jpg',
+  colors:[['Blue (ขาว-ฟ้า)','#1fa8d8','#ffffff',ph('susu','blue',["fl", "l", "fr", "r", "f", "b"])],['Green (ขาว-เขียว)','#a6cf2a','#ffffff',ph('susu','green',["fl", "l", "fr", "r", "f", "b"])],['Red (ขาว-แดง)','#e8203c','#ffffff',ph('susu','red',["fl", "l", "fr", "r", "f", "b"])]],
+  vars:[{n:'',reg:82900,ev:72200,ctp:55200,spec:sp('3,000 W','5,500 W','73V 58Ah',90,140)}],
+  common:{'เวลาชาร์จ':'5 ชม.','เบรก':'ดิสก์หน้าหลัง ระบบ CBS','ล้อและยาง':'120/70-12','รับน้ำหนัก':'200 กก.'},feat:STD},
+ {id:'lanzo',name:'Lanzo',type:'มอเตอร์ไซค์ไฟฟ้าคลาสสิก',brochure:'img/b-lanzo.jpg',
+  colors:[['Ember Orange (ส้ม)','#ee4f2a',null,ph('lanzo','ember-orange',["fl", "l", "fr", "r", "f", "b"])],['Moonlight White (ขาว)','#f2f2ef',null,ph('lanzo','moonlight-white',["fl", "l", "fr", "r", "f", "b"])],['Urban Gray (เทา)','#a3abba',null,ph('lanzo','urban-gray',["fl", "l", "fr", "r", "b"])],['Black Diamond (ดำ)','#16171b',null,ph('lanzo','black-diamond',["fl", "l", "fr", "r", "f", "b"])],['Bright Yellow (เหลือง)','#f2cf3a',null,ph('lanzo','bright-yellow',["fl", "l", "fr", "r", "f", "b"])],['Lucent Green (เขียว) Limited','#c6e23a',null,ph('lanzo','lucent-green',["fl", "l", "fr", "r", "f", "b"])]],
+  vars:[{n:'Standard',reg:77200,ev:59200,ctp:42200,spec:sp('3,000 W','5,500 W','72V 30Ah',85,70)},
+        {n:'Plus',reg:96200,ev:78200,ctp:61200,spec:sp('3,000 W','5,500 W','72V 60Ah (30Ah x 2)',100,140)}],
+  common:{'รับน้ำหนัก':'200 กก.'},feat:NFC.concat('ช่อง USB Type-A / Type-C')},
+ {id:'dx30',name:'DX30',type:'มอเตอร์ไซค์ไฟฟ้าอเนกประสงค์',brochure:'img/b-dx30.jpg',
+  colors:[['Scarlet Red (แดง)','#d7202a',null,ph('dx30','scarlet-red',["fl", "l", "fr", "r", "f", "b"])],['Frost White (ขาว)','#f2f2ef',null,ph('dx30','frost-white',["fl", "l", "fr", "r", "f", "b"])],['Onyx Black (ดำ)','#16171b',null,ph('dx30','onyx-black',["fl", "l", "fr", "r", "f", "b"])]],
+  vars:[{n:'Standard',reg:77200,ev:59200,ctp:42200,spec:sp('3,000 W','5,500 W','72V 30Ah',85,70)},
+        {n:'Plus',reg:96200,ev:78200,ctp:61200,spec:sp('3,000 W','5,500 W','72V 60Ah (30Ah x 2)',100,140)}],
+  common:{'รับน้ำหนัก':'200 กก.'},feat:NFC},
+ {id:'purra',name:'Purra',type:'มอเตอร์ไซค์ไฟฟ้าคลาสสิก',brochure:'img/b-purra.jpg',
+  colors:[['Pine Green (เขียว)','#7f9f84',null,ph('purra','pine-green',["fl", "l", "fr", "r", "f", "b"])],['Crystal White (ขาว)','#f2f2ef',null,ph('purra','crystal-white',["fl", "l", "fr", "r", "f", "b"])],['Latte (ลาเต้)','#c9a77a',null,ph('purra','latte',["fl", "l", "fr", "r", "f", "b"])],['Lilac Dream (ม่วง)','#c4bede',null,ph('purra','lilac-dream',["fl", "l", "fr", "r", "f", "b"])],['Mist Gray (เทา)','#c9d0cf',null,ph('purra','mist-gray',["fl", "l", "fr", "r", "f", "b"])]],
+  vars:[{n:'Standard',reg:63200,ev:49200,ctp:32200,spec:sp('2,000 W','4,500 W','62V 30Ah',70,70)},
+        {n:'Plus',reg:79700,ev:65700,ctp:48700,spec:sp('2,000 W','4,500 W','62V 60Ah (30Ah x 2)',80,140)}],
+  common:{'รับน้ำหนัก':'200 กก.'},feat:NFC.concat('ช่อง USB Type-A / Type-C')},
+ {id:'bello',name:'Bello',type:'มอเตอร์ไซค์ไฟฟ้าคลาสสิก',brochure:'img/b-bello.jpg',
+  colors:[['Sky Blue (ฟ้า)','#a8dcf0',null,ph('bello','sky-blue',["fl", "l", "fr", "r", "f", "b"])],['Pearl White (ขาว)','#f2f2ef',null,ph('bello','pearl-white',["fl", "l", "fr", "r", "f", "b"])],['Classic Black (ดำ)','#16171b',null,ph('bello','classic-black',["fl", "l", "fr", "r", "f", "b"])],['Smoky Gray (เทา)','#9a9c9e',null,ph('bello','smoky-gray',["fl", "l", "fr", "r", "f", "b"])]],
+  vars:[{n:'Standard',reg:61200,ev:47200,ctp:30200,spec:sp('2,000 W','4,500 W','62V 30Ah',70,70)},
+        {n:'Plus',reg:77700,ev:63700,ctp:46700,spec:sp('2,000 W','4,500 W','62V 60Ah (30Ah x 2)',80,140)}],
+  common:{'รับน้ำหนัก':'150 กก.'},feat:NFC},
+ {id:'superace',name:'SuperAce',type:'มอเตอร์ไซค์ไฟฟ้าสปอร์ต',brochure:'img/b-superace.jpg',
+  colors:[['Gray (ดำ-ฟ้า)','#c5d3e6','#16171b',ph('superace','gray',["fl", "l", "fr", "r", "f", "b"])],['White (ดำ-ขาว)','#ffffff','#16171b',ph('superace','white',["fl", "l", "fr", "r", "f", "b"])],['Green (ดำ-เขียว)','#a7d4c0','#16171b',ph('superace','green',["l", "fr", "r", "f", "b"])],['Red (ดำ-แดง)','#e8203c','#16171b',ph('superace','red',["fl", "l", "fr", "r", "f", "b"])]],
+  vars:[{n:'',reg:60600,ev:49900,ctp:32900,spec:sp('2,000 W','4,500 W','73.6V 30Ah',80,70)}],
+  common:{'เวลาชาร์จ':'4 ชม.','เบรก':'ดิสก์หน้าหลัง ระบบ CBS','ล้อและยาง':'120/70-12','รับน้ำหนัก':'200 กก.'},feat:STD.concat('ช่อง USB Type-C')},
+ {id:'hannah',name:'Hannah',type:'มอเตอร์ไซค์ไฟฟ้า',brochure:'img/b-hannah.jpg',
+  colors:[['Black (ดำ)','#232a33',null,ph('hannah','black',["fl", "l", "fr", "r", "f"])],['White (ขาว)','#f2f2ef',null,ph('hannah','white',["fl", "l", "fr", "r", "f"])],['Gray Cloud (เทาอ่อน)','#dfe4ea',null,ph('hannah','gray-cloud',["fl", "l", "fr", "r", "f"])],['Steel Gray (เทาฟ้า)','#8fa3bd',null,ph('hannah','steel-gray',["fl", "l", "fr", "r", "f"])],['Red (แดง)','#d7202a',null,ph('hannah','red',["fl", "l", "fr", "r", "f"])]],
+  vars:[{n:'',reg:49600,ev:38900,ctp:21900,spec:sp('1,000 W','3,500 W','63V 20Ah',65,60)}],
+  common:{'เวลาชาร์จ':'4 ชม.','เบรก':'ดิสก์หน้าหลัง ระบบ CBS','ล้อและยาง':'90/90-10','รับน้ำหนัก':'150 กก.'},feat:STD.concat('ช่อง USB Type-C')},
+ {id:'luciano',name:'Luciano',type:'มอเตอร์ไซค์ไฟฟ้า',brochure:'img/b-luciano.jpg',
+  colors:[['White (ขาว)','#f2f2ef',null,ph('luciano','white',["fl", "l", "fr", "r", "f"])],['Lunar Gray (เทา)','#a9adb3',null,ph('luciano','lunar-gray',["fl", "l", "fr", "r", "f"])],['Black (ดำ)','#16171b',null,ph('luciano','black',["fl", "l", "fr", "r", "f"])],['Red (แดง)','#d7202a',null,ph('luciano','red',["fl", "l", "fr", "r", "f"])],['Green (เขียว)','#7fa982',null,ph('luciano','green',["fl", "l", "fr", "r", "f"])]],
+  vars:[{n:'',reg:47500,ev:36800,ctp:19800,spec:sp('1,000 W','3,500 W','63V 20Ah',65,60)}],
+  common:{'เวลาชาร์จ':'4 ชม.','เบรก':'ดิสก์หน้าหลัง ระบบ CBS','ล้อและยาง':'3.00-10','รับน้ำหนัก':'150 กก.'},feat:STD.concat('ช่อง USB Type-C')},
+];
+const SPEC_ROWS=['มอเตอร์','กำลังสูงสุด','แบตเตอรี่','ความเร็วสูงสุด','วิ่งได้สูงสุด','เวลาชาร์จ','เบรก','ล้อและยาง','รับน้ำหนัก'];
+const TIERS={ctp:['ราคาช่วยไทยพลัส','ได้สิทธิ์ ลดอีก 17,000'],ev:['ราคา EV3.5','ไม่ใช้สิทธิ์ช่วยไทยพลัส']};
+/* ================================================================ */
+
+const $=s=>document.querySelector(s);
+const $$=s=>document.querySelectorAll(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const baht=n=>Math.round(n).toLocaleString('th-TH');
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const byId=id=>MODELS.find(m=>m.id===id);
+let tier=store.get('deco-tier','ctp');if(!TIERS[tier])tier='ctp';
+const pr=v=>v[tier];
+const N=Math.max(...FINANCE.terms);
+function monthly(price,down,n){const f=Math.max(0,price-down);const int=f*FINANCE.rates[n]/100*n;return {fin:f,per:Math.ceil((f+int)/n)}}
+const startMonthly=v=>monthly(pr(v),Math.min(pr(v),FINANCE.startDown),N).per;
+const vname=(m,vi)=>m.name+(m.vars[vi].n?' '+m.vars[vi].n:'');
+const colorImgs=(m,ci)=>{const a=m.colors[ci][3];return a&&a.length?a:null};
+const firstImg=m=>{const a=colorImgs(m,0);return a?{src:a[0],fit:'fit'}:{src:m.brochure,fit:'cov'}};
+const swatch=c=>c[2]?`linear-gradient(135deg,${c[2]} 50%,${c[1]} 50%)`:c[1];
+let cmp=store.get('deco-cmp',[]).filter(k=>{const[i,v]=String(k).split(':');const m=byId(i);return m&&m.vars[+v]}).slice(0,2);
+const pick={};
+
+function tierBtns(){return Object.entries(TIERS).map(([k,[a,b]])=>`<button data-tier="${k}" aria-pressed="${k===tier}">${a}<small>${b}</small></button>`).join('')}
+
+function card(m){
+  const v0=m.vars[0],key=m.id+':0',on=cmp.includes(key),im=firstImg(m);
+  return `<article class="card">
+  <a class="pic" href="#${m.id}" aria-label="ดูรุ่น ${esc(m.name)}"><img class="${im.fit}" src="${im.src}" alt="DECO ${esc(m.name)}" loading="lazy"></a>
+  <div class="body"><h2>${esc(m.name)}</h2><div class="type">${esc(m.type)} · ${m.colors.length} สี${m.vars.length>1?' · Standard / Plus':''}</div>
+  <div class="dots">${m.colors.map(c=>`<i style="background:${swatch(c)}" title="${esc(c[0])}"></i>`).join('')}</div>
+  <div><span class="lbl">${TIERS[tier][0]}${m.vars.length>1?' เริ่มต้น':''}</span><div class="price"><span class="full">${baht(pr(v0))} บาท</span><span class="was">${baht(v0.reg)}</span></div></div>
+  <div class="mon"><span>ผ่อนเริ่มต้น</span><b>${baht(startMonthly(v0))}</b><span>บาท/เดือน</span></div>
+  <div class="row"><a class="btn" href="#${m.id}">ดูรายละเอียด</a><button class="btn ghost" data-cmp="${key}" aria-pressed="${on}">${on?'✓ เลือกแล้ว':'+ เปรียบเทียบ'}</button></div></div></article>`;
+}
+
+function home(){
+  $('#topR').innerHTML='';
+  return `<section class="hero"><div class="wrap"><h1>มอเตอร์ไซค์ไฟฟ้า DECO</h1><p>ดูรุ่น ราคา สี และคำนวณค่างวดได้เอง กดรุ่นที่สนใจเพื่อดูรายละเอียด หรือเลือก 2 รุ่นมาเปรียบเทียบ</p>
+  <div class="tier" role="group" aria-label="เลือกราคา">${tierBtns()}</div>
+  <p class="note">ผ่อนเริ่มต้นคิดจาก${FINANCE.startDown?'ดาวน์ '+baht(FINANCE.startDown)+' บาท':'ไม่ดาวน์'} ผ่อน ${N} เดือน</p></div></section>
+  <div class="wrap"><div class="grid">${MODELS.map(card).join('')}</div></div>${shop()}`;
+}
+
+function shop(){
+  const tel=t=>t.replace(/\D/g,'');
+  return `<section class="shop" id="shop"><div class="wrap"><h2>ติดต่อ ${esc(SHOP.name)}</h2><p class="sub">${esc(SHOP.testRide)} · ${esc(SHOP.hours)}</p>
+  <div class="sales">${SHOP.sales.map(s=>`<a class="sale" href="tel:${tel(s.tel)}">${s.img?`<img src="${s.img}" alt="${esc(s.name)}" loading="lazy">`:`<span class="ic">ร้าน</span>`}<div><b>${esc(s.name)}</b><span>${esc(s.tel)}</span></div><em>โทร</em></a>`).join('')}</div>
+  <div class="shopact"><a class="btn line" href="https://line.me/R/ti/p/${encodeURIComponent(SHOP.line)}">LINE ${esc(SHOP.line)}</a><a class="btn map" href="${esc(SHOP.map)}">แผนที่ร้าน</a></div>
+  <div class="addr"><p><b>ที่อยู่</b> ${esc(SHOP.address)}</p><p class="note">ตัวแทนจำหน่ายมอเตอร์ไซค์ไฟฟ้า DECO · ราคาและโปรโมชั่นอาจเปลี่ยนแปลง โปรดสอบถามร้าน</p></div></div></section>`;
+}
+
+function gallery(m,ci){
+  const a=colorImgs(m,ci);
+  const list=a?a.map(s=>({s,cap:VIEW[s.match(/-([a-z]+)\.webp$/)[1]]||'',fit:'fit'})):[{s:m.brochure,cap:'รูปจากโบรชัวร์ สีในรูปอาจไม่ใช่สีที่เลือก',fit:'cov'}];
+  return `<div class="track" id="track">${list.map((x,i)=>`<img class="${x.fit}" src="${x.s}" alt="DECO ${esc(m.name)} สี${esc(m.colors[ci][0])} ${esc(x.cap)}" ${i?'loading="lazy"':''} data-cap="${esc(x.cap)}">`).join('')}</div>
+  ${list.length>1?'<button class="gnav p" id="gp" aria-label="รูปก่อนหน้า">‹</button><button class="gnav n" id="gn" aria-label="รูปถัดไป">›</button>':''}
+  <div class="gcap"><span><b>สี ${esc(m.colors[ci][0])}</b> · <span id="vcap">${esc(list[0].cap)}</span></span>${list.length>1?`<span class="gdots" id="gdots">${list.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</span>`:''}</div>`;
+}
+
+function priceBox(m,vi){
+  const v=m.vars[vi];
+  return `<div class="tier" role="group" aria-label="เลือกราคา">${tierBtns()}</div>
+  <dl class="pp"><dt>ราคาปกติ</dt><dd>${baht(v.reg)} บาท</dd><dt>ส่วนลด${tier==='ctp'?' EV3.5 + ช่วยไทยพลัส':' EV3.5'}</dt><dd class="disc">−${baht(v.reg-pr(v))} บาท</dd><dt>${TIERS[tier][0]}</dt><dd class="net">${baht(pr(v))} บาท</dd></dl>
+  <div class="mon" style="margin-top:10px"><span>ผ่อนเริ่มต้น</span><b>${baht(startMonthly(v))}</b><span>บาท/เดือน</span></div>`;
+}
+function specTable(m,vi){
+  const s=Object.assign({},m.vars[vi].spec,m.common);
+  return `<table class="spec">${SPEC_ROWS.filter(k=>s[k]).map(k=>`<tr><th>${esc(k)}</th><td>${esc(s[k])}</td></tr>`).join('')}</table>`;
+}
+
+function detail(m){
+  $('#topR').innerHTML=`<a class="pill" href="#home">‹ ทุกรุ่น</a>`;
+  const p=pick[m.id]||(pick[m.id]={ci:0,vi:0});
+  const st=store.get('deco-calc-'+m.id,{});
+  const n=FINANCE.terms.includes(st.n)?st.n:N;
+  const key=m.id+':'+p.vi,on=cmp.includes(key);
+  return `<div class="wrap"><div class="det">
+  <div class="stick"><div class="gal" id="gal">${gallery(m,p.ci)}</div>
+   <div class="sw" role="group" aria-label="เลือกสี">${m.colors.map((c,i)=>`<button style="background:${swatch(c)}" data-col="${i}" aria-pressed="${i===p.ci}" aria-label="สี ${esc(c[0])}" title="${esc(c[0])}"></button>`).join('')}</div></div>
+  <div class="stack">
+   <div><div class="type">DECO · ${esc(m.type)}</div><h1>${esc(m.name)}</h1>
+   ${m.vars.length>1?`<div class="varsel" role="group" aria-label="เลือกรุ่นย่อย">${m.vars.map((v,i)=>`<button data-var="${i}" aria-pressed="${i===p.vi}">${esc(v.n)}<small>${esc(v.spec['แบตเตอรี่'].split(' (')[0])} · ${esc(v.spec['วิ่งได้สูงสุด'])}</small></button>`).join('')}</div>`:''}</div>
+   <div class="box" id="pbox">${priceBox(m,p.vi)}</div>
+   <div class="box calc"><h3>คำนวณค่างวด</h3>
+    <label for="downN">เงินดาวน์ <span id="dmax"></span></label>
+    <div class="dn"><input type="number" id="downN" inputmode="numeric" min="0" step="any" value="${Math.max(0,+st.down||FINANCE.startDown)}"><span>บาท</span></div>
+    <input type="range" id="down" min="0" step="500" value="0" aria-label="เลื่อนเงินดาวน์">
+    <div class="seg" role="group" aria-label="จำนวนงวด">${FINANCE.terms.map(t=>`<button data-n="${t}" aria-pressed="${t===n}">${t} เดือน<br><small>${FINANCE.rates[t]}%/เดือน</small></button>`).join('')}</div>
+    <div class="res" aria-live="polite"><small>ผ่อนต่อเดือน</small><div class="big" id="per"></div><small id="perSub"></small></div>
+    <p class="how" id="how"></p><p class="how"><b>ดาวน์ขั้นต่ำขึ้นกับไฟแนนซ์อนุมัติ</b></p></div>
+   <div class="box"><h3>จุดเด่นจาก DECO</h3><div class="perks"><div><b>5 ปี</b><span>รับประกันสูงสุด</span></div><div><b>จดทะเบียน</b><span>ขับบนถนนทั่วไทย</span></div><div><b>0%</b><span>ดาวน์เริ่มต้น</span></div></div></div>
+   <div class="box"><h3 id="specH">สเปก${m.vars[p.vi].n?' '+esc(m.vars[p.vi].n):''}</h3><div id="spec">${specTable(m,p.vi)}</div><h3 style="margin-top:14px">ระบบและความปลอดภัย</h3><div class="chips">${m.feat.map(f=>`<span>${esc(f)}</span>`).join('')}</div></div>
+   <div class="row"><a class="btn line" href="https://line.me/R/ti/p/${encodeURIComponent(SHOP.line)}">สอบถามทาง LINE</a><button class="btn ghost" data-cmp="${key}" id="cmpBtn" aria-pressed="${on}">${on?'✓ เลือกแล้ว':'+ เปรียบเทียบ'}</button></div>
+  </div></div></div>${shop()}`;
+}
+
+function bindDetail(m){
+  const p=pick[m.id],r=$('#down'),num=$('#downN');
+  let n=+$('.seg [aria-pressed=true]').dataset.n;
+  const price=()=>pr(m.vars[p.vi]);
+  const upd=val=>{const P=price();const d=Math.min(P,Math.max(0,Math.round(+val||0)));const x=monthly(P,d,n);
+    r.max=P;$('#dmax').textContent=`ใส่ได้ 0 ถึง ${baht(P)} บาท`;
+    $('#per').textContent=baht(x.per)+' บาท';$('#perSub').textContent=`${n} งวด · ดาวน์ ${baht(d)} บาท · ${TIERS[tier][0]}`;
+    $('#how').innerHTML=`ยอดจัด <b>${baht(x.fin)}</b> บาท`;store.set('deco-calc-'+m.id,{down:d,n});return d};
+  r.max=price();const d0=upd(num.value);num.value=d0;r.value=d0;
+  r.addEventListener('input',()=>{num.value=upd(r.value)});
+  num.addEventListener('input',()=>{if(num.value!=='')r.value=upd(num.value)});
+  num.addEventListener('change',()=>{const d=upd(num.value);num.value=d;r.value=d});
+  $$('.seg button').forEach(b=>b.addEventListener('click',()=>{n=+b.dataset.n;$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));upd(num.value)}));
+  const refreshPrice=()=>{$('#pbox').innerHTML=priceBox(m,p.vi);const d=upd(num.value);num.value=d;r.value=d};
+  $('#pbox').addEventListener('click',e=>{const b=e.target.closest('[data-tier]');if(b){setTier(b.dataset.tier);refreshPrice()}});
+  $$('[data-var]').forEach(b=>b.addEventListener('click',()=>{p.vi=+b.dataset.var;$$('[data-var]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    $('#spec').innerHTML=specTable(m,p.vi);$('#specH').textContent='สเปก '+m.vars[p.vi].n;refreshPrice();
+    const k=m.id+':'+p.vi,cb=$('#cmpBtn');cb.dataset.cmp=k;const on=cmp.includes(k);cb.setAttribute('aria-pressed',on);cb.textContent=on?'✓ เลือกแล้ว':'+ เปรียบเทียบ'}));
+  $$('[data-col]').forEach(b=>b.addEventListener('click',()=>{p.ci=+b.dataset.col;$('#gal').innerHTML=gallery(m,p.ci);bindGal();
+    $$('[data-col]').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+  bindGal();
+}
+function bindGal(){
+  const t=$('#track');if(!t)return;const imgs=[...t.children];
+  const cur=()=>Math.round(t.scrollLeft/Math.max(1,t.clientWidth));
+  const go=i=>{i=Math.max(0,Math.min(imgs.length-1,i));t.scrollTo({left:i*t.clientWidth,behavior:'smooth'})};
+  const gp=$('#gp'),gn=$('#gn');if(gp)gp.addEventListener('click',()=>go(cur()-1));if(gn)gn.addEventListener('click',()=>go(cur()+1));
+  t.tabIndex=0;t.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur()+1);if(e.key==='ArrowLeft')go(cur()-1)});
+  t.addEventListener('scroll',()=>{const i=cur();const im=imgs[i];$('#vcap').textContent=im?im.dataset.cap:'';$$('#gdots i').forEach((d,j)=>d.classList.toggle('on',j===i))},{passive:true});
+}
+
+function compare(){
+  $('#topR').innerHTML=`<a class="pill" href="#home">‹ ทุกรุ่น</a>`;
+  const it=cmp.map(k=>{const[i,v]=k.split(':');const m=byId(i);return {m,vi:+v,v:m.vars[+v]}});
+  if(it.length<2) return `<div class="wrap"><p class="empty">เลือกอีก ${2-it.length} รุ่นเพื่อเปรียบเทียบ<br><br><a class="btn" href="#home" style="display:inline-flex;max-width:14em">กลับไปเลือกรุ่น</a></p></div>`;
+  const num=s=>parseFloat(String(s).replace(/,/g,''))||0;
+  const rows=[['ราคาปกติ',x=>x.v.reg,'low',v=>baht(v)+' บาท'],[TIERS[tier][0],x=>pr(x.v),'low',v=>baht(v)+' บาท'],
+   [`ผ่อนเริ่มต้น (${FINANCE.startDown?'ดาวน์ '+baht(FINANCE.startDown):'ไม่ดาวน์'}, ${N} ด.)`,x=>startMonthly(x.v),'low',v=>baht(v)+' /เดือน']];
+  const better={'มอเตอร์':'high','กำลังสูงสุด':'high','ความเร็วสูงสุด':'high','วิ่งได้สูงสุด':'high','รับน้ำหนัก':'high','เวลาชาร์จ':'low'};
+  const win=(v,b)=>{if(!b||v[0]===v[1])return -1;return (b==='low'?v[0]<v[1]:v[0]>v[1])?0:1};
+  const lab=t=>`<tr class="lab"><td colspan="2">${esc(t)}</td></tr>`;
+  const r1=rows.map(([t,f,b,fmt])=>{const v=it.map(f),w=win(v,b);return lab(t)+`<tr>${v.map((x,i)=>`<td class="${i===w?'w':''}">${fmt(x)}</td>`).join('')}</tr>`}).join('');
+  const sps=it.map(x=>Object.assign({},x.v.spec,x.m.common));
+  const r2=SPEC_ROWS.filter(k=>sps.some(s=>s[k])).map(k=>{const raw=sps.map(s=>s[k]),w=raw.every(Boolean)?win(raw.map(num),better[k]):-1;
+    return lab(k)+`<tr>${raw.map((x,i)=>`<td class="${i===w?'w':''}">${x?esc(x):'<span class="note">ไม่ระบุในโบรชัวร์</span>'}</td>`).join('')}</tr>`}).join('');
+  return `<div class="wrap cmp"><h1>${esc(vname(it[0].m,it[0].vi))} เทียบ ${esc(vname(it[1].m,it[1].vi))}</h1>
+  <div class="tier" role="group" aria-label="เลือกราคา">${tierBtns()}</div>
+  <div class="cmphead">${it.map(x=>{const im=firstImg(x.m);return `<a href="#${x.m.id}"><img class="${im.fit}" src="${im.src}" alt="${esc(x.m.name)}"><b>${esc(vname(x.m,x.vi))}</b></a>`}).join('')}</div>
+  <table class="ct">${r1}${r2}${lab('สีให้เลือก')}<tr>${it.map(x=>`<td>${x.m.colors.map(c=>esc(c[0])).join(', ')}</td>`).join('')}</tr></table>
+  <p class="note">ตัวเขียว = ดีกว่าในข้อนั้น</p></div>${shop()}`;
+}
+
+function bar(){
+  const b=$('#cmpbar'),r=location.hash.slice(1);
+  b.classList.toggle('on',cmp.length>0&&r!=='compare');
+  const nm=k=>{const[i,v]=k.split(':');return vname(byId(i),+v)};
+  $('#cmptxt').textContent=cmp.length===1?`เลือกแล้ว: ${nm(cmp[0])} · เลือกอีก 1 รุ่น`:cmp.map(nm).join(' กับ ');
+  const go=$('#cmpgo');go.style.opacity=cmp.length===2?1:.5;go.setAttribute('aria-disabled',cmp.length<2);
+}
+function toggleCmp(k){
+  if(cmp.includes(k))cmp=cmp.filter(x=>x!==k);else{cmp.push(k);if(cmp.length>2)cmp.shift()}
+  store.set('deco-cmp',cmp);
+  $$('[data-cmp]').forEach(b=>{const on=cmp.includes(b.dataset.cmp);b.setAttribute('aria-pressed',on);b.textContent=on?'✓ เลือกแล้ว':'+ เปรียบเทียบ'});
+  bar();
+}
+function setTier(t){if(!TIERS[t])return;tier=t;store.set('deco-tier',t)}
+function route(keep){
+  const r=location.hash.slice(1)||'home',m=byId(r),app=$('#app');const y=window.scrollY;
+  app.innerHTML=r==='compare'?compare():m?detail(m):home();
+  if(m)bindDetail(m);
+  window.scrollTo(0,keep?y:0);bar();
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-cmp]');if(b){e.preventDefault();toggleCmp(b.dataset.cmp);return}
+  const t=e.target.closest('[data-tier]');if(t&&!t.closest('#pbox')){setTier(t.dataset.tier);route(true)}
+});
+$('#goShop').addEventListener('click',()=>{const s=$('#shop');if(s)s.scrollIntoView({behavior:'smooth'})});
+$('#cmpclr').addEventListener('click',()=>{cmp=[];store.set('deco-cmp',cmp);route(true)});
+$('#cmpgo').addEventListener('click',e=>{if(cmp.length<2)e.preventDefault()});
+window.addEventListener('hashchange',()=>route(false));
+route(false);
+}
+</script>
+</body>
+</html>
