@@ -50,6 +50,31 @@ img{max-width:100%;display:block}
 .fit{object-fit:contain}.cov{object-fit:cover;object-position:right center}
 .card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card h2{font-size:24px}
+.card h2 .w{font-family:"IBM Plex Sans Thai",sans-serif;font-size:.62em;font-weight:600;color:var(--red);white-space:nowrap;margin-left:4px}
+.filt{display:flex;gap:8px;align-items:end;flex-wrap:wrap;padding-top:16px}
+.filt label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;flex:1 1 180px;max-width:320px}
+.filt select{font:inherit;font-size:16px;min-height:46px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.filt .btn{flex:0 0 auto;min-height:46px}
+.filt .btn.ghost[aria-pressed=true]{border-color:var(--red);color:var(--red);background:color-mix(in srgb,var(--red) 8%,transparent)}
+.filt .cnt{flex-basis:100%;font-size:13px;color:var(--mut);margin:0}
+.empty{grid-column:1/-1;color:var(--mut);text-align:center;padding:30px 0}
+@media(max-width:599px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px 0}
+ .card{border-radius:14px}
+ .card .body{padding:10px 10px 12px;gap:4px}
+ .card h2{font-size:19px}
+ .card .type{display:none}
+ .dots{gap:4px}.dots i{width:12px;height:12px}
+ .card .lbl{font-size:11px;white-space:normal}
+ .card .price{gap:2px 6px}
+ .card .full{font-size:19px}
+ .card .was{font-size:12px}
+ .card .mon{padding:3px 8px;gap:4px}
+ .card .mon b{font-size:16px}
+ .card .mon span{font-size:11px}
+ .card .row{flex-direction:column;gap:6px}
+ .card .btn{font-size:14px;padding:0 6px;min-height:44px;flex:none;width:100%}
+}
 .type{font-size:14px;color:var(--mut)}
 .dots{display:flex;gap:6px;flex-wrap:wrap}
 .dots i{width:16px;height:16px;border-radius:50%;border:1px solid var(--line)}
@@ -256,6 +281,13 @@ const firstImg=m=>{const a=colorImgs(m,0);return a?{src:a[0],fit:'fit'}:{src:m.b
 const swatch=c=>c[2]?`linear-gradient(135deg,${c[2]} 50%,${c[1]} 50%)`:c[1];
 let cmp=store.get('deco-cmp',[]).filter(k=>{const[i,v]=String(k).split(':');const m=byId(i);return m&&m.vars[+v]}).slice(0,2);
 const pick={};
+const watt=m=>parseInt(String(m.vars[0].spec['มอเตอร์']).replace(/\D/g,''),10)||0;
+const WATTS=[...new Set(MODELS.map(watt))].filter(Boolean).sort((a,b)=>a-b);
+let mf=0;
+function gridHtml(){const list=MODELS.filter(m=>!mf||watt(m)===mf);return list.length?list.map(card).join(''):'<p class="empty">ไม่มีรุ่นในขนาดมอเตอร์นี้</p>'}
+function filtHtml(){const n=MODELS.filter(m=>!mf||watt(m)===mf).length;
+  return `<div class="filt"><label for="mf">กำลังมอเตอร์<select id="mf"><option value="0"${mf?'':' selected'}>ทุกขนาด</option>${WATTS.map(w=>`<option value="${w}"${w===mf?' selected':''}>${w}W (${MODELS.filter(m=>watt(m)===w).length} รุ่น)</option>`).join('')}</select></label><button class="btn ghost" id="mfAll" aria-pressed="${!mf}">แสดงทั้งหมด</button><p class="cnt" id="mfCnt">แสดง ${n} จาก ${MODELS.length} รุ่น</p></div>`}
+function setMf(w){mf=w;const g=$('.grid');if(g)g.innerHTML=gridHtml();const f=$('.filt');if(f)f.outerHTML=filtHtml()}
 
 function tierBtns(){return Object.entries(TIERS).map(([k,[a,b]])=>`<button data-tier="${k}" aria-pressed="${k===tier}">${a}<small>${b}</small></button>`).join('')}
 
@@ -263,7 +295,7 @@ function card(m){
   const v0=m.vars[0],key=m.id+':0',on=cmp.includes(key),im=firstImg(m);
   return `<article class="card">
   <a class="pic" href="#${m.id}" aria-label="ดูรุ่น ${esc(m.name)}"><img class="${im.fit}" src="${im.src}" alt="DECO ${esc(m.name)}" loading="lazy"></a>
-  <div class="body"><h2>${esc(m.name)}</h2><div class="type">${esc(m.type)} · ${m.colors.length} สี${m.vars.length>1?' · Standard / Plus':''}</div>
+  <div class="body"><h2>${esc(m.name)}${watt(m)?`<span class="w">${watt(m)}W</span>`:''}</h2><div class="type">${esc(m.type)} · ${m.colors.length} สี${m.vars.length>1?' · Standard / Plus':''}</div>
   <div class="dots">${m.colors.map(c=>`<i style="background:${swatch(c)}" title="${esc(c[0])}"></i>`).join('')}</div>
   <div><span class="lbl">${TIERS[tier][0]}${m.vars.length>1?' เริ่มต้น':''}</span><div class="price"><span class="full">${baht(pr(v0))} บาท</span><span class="was">${baht(v0.reg)}</span></div></div>
   <div class="mon"><span>ผ่อนเริ่มต้น</span><b>${baht(startMonthly(v0))}</b><span>บาท/เดือน</span></div>
@@ -275,7 +307,7 @@ function home(){
   return `<section class="hero"><div class="wrap"><h1>มอเตอร์ไซค์ไฟฟ้า DECO</h1><p>ดูรุ่น ราคา สี และคำนวณค่างวดได้เอง กดรุ่นที่สนใจเพื่อดูรายละเอียด หรือเลือก 2 รุ่นมาเปรียบเทียบ</p>
   <div class="tier" role="group" aria-label="เลือกราคา">${tierBtns()}</div>
   <p class="note">ผ่อนเริ่มต้นคิดจาก${FINANCE.startDown?'ดาวน์ '+baht(FINANCE.startDown)+' บาท':'ไม่ดาวน์'} ผ่อน ${N} เดือน</p></div></section>
-  <div class="wrap"><div class="grid">${MODELS.map(card).join('')}</div></div>${shop()}`;
+  <div class="wrap">${filtHtml()}<div class="grid">${gridHtml()}</div></div>${shop()}`;
 }
 
 function shop(){
@@ -403,7 +435,9 @@ function route(keep){
   if(m)bindDetail(m);
   window.scrollTo(0,keep?y:0);bar();
 }
+document.addEventListener('change',e=>{if(e.target.id==='mf')setMf(+e.target.value)});
 document.addEventListener('click',e=>{
+  if(e.target.closest('#mfAll')){setMf(0);return}
   const b=e.target.closest('[data-cmp]');if(b){e.preventDefault();toggleCmp(b.dataset.cmp);return}
   const t=e.target.closest('[data-tier]');if(t&&!t.closest('#pbox')){setTier(t.dataset.tier);route(true)}
 });
