@@ -138,6 +138,18 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 .spec td{font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:14px}
+.tftg{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -4px 12px;padding:0 4px}
+.tftg::-webkit-scrollbar{display:none}
+.tftg figure{flex:0 0 82%;max-width:340px;margin:0;scroll-snap-align:start}
+.tftg img{width:100%;aspect-ratio:480/332;object-fit:cover;border-radius:12px;background:#000}
+.tftg figcaption{font-size:13px;color:var(--mut);margin-top:4px}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ticks li{padding-left:24px;position:relative}
+.ticks li::before{content:"✓";position:absolute;left:2px;color:var(--grn);font-weight:700}
+.smart{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.smart div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.smart b{display:block;font-family:Kanit,sans-serif;font-size:17px;color:var(--red)}
+.smart span{font-size:14px;color:var(--mut);line-height:1.4}
 .perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
 .perks div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 4px}
 .perks b{display:block;font-family:Kanit,sans-serif;font-size:16px;white-space:nowrap;color:var(--red)}
@@ -219,7 +231,11 @@ const MODELS=[
   colors:[['Glacier White','#f2f3f5',null,ph('rz5','glacier-white',['fl','l','fr','r','f','b'])],['Misty Gray','#c9d6e8',null,ph('rz5','misty-gray',['fl','l','r','rl','f','b'])],['Obsidian Black','#15171c',null,ph('rz5','obsidian-black',['fl','l','fr','r','f','b'])]],
   vars:[{n:'',reg:74600,ev:63900,ctp:46900,spec:sp('4,000 W','10,800 W','73V 55Ah',110,130)}],
   common:{'เวลาชาร์จ':'4 ชม.','เบรก':'ดิสก์หน้าหลัง ระบบ CBS','ล้อและยาง':'120/70-13','รับน้ำหนัก':'200 กก.'},
-  feat:['CBS','BMS มาตรฐาน UNR136','กันน้ำ IP67','Remote Key','จอ TFT เชื่อมมือถือ','ไฟ LED','HHC ช่วยหยุดรถบนทางลาดชัน','TCS ป้องกันล้อหลังลื่น','ลำโพงในตัว']},
+  feat:['CBS','BMS มาตรฐาน UNR136','กันน้ำ IP67','Remote Key','ไฟ LED','ลำโพงในตัว'],
+  /* ข้อมูลจากโบรชัวร์ RZ5 หน้า 9-10 */
+  tft:{imgs:[['img/rz5-tft-speed.webp','หน้าปัดความเร็ว'],['img/rz5-tft-connect.webp','เมนูเชื่อมต่อ HiCar / CarPlay / Android Auto'],['img/rz5-tft-map.webp','แผนที่และเพลงจากมือถือ'],['img/rz5-tft-camera.webp','ดูภาพจากกล้องหน้า']],
+       list:['รองรับ 3 ภาษา','เชื่อมต่อมือถือ iOS / Android / HiCar','เชื่อมต่อ Google Map','ปรับความสว่างหน้าจอได้ 3 ระดับ','เปลี่ยนโหมดกลางวัน / กลางคืน','ดูวิดีโอย้อนหลังจากกล้องหน้า']},
+  smart:[['TCS','ระบบป้องกันล้อหลังลื่นไถล'],['HHC','ระบบช่วยหยุดรถบนทางลาดชัน'],['Cruise Control','ล็อกความเร็วคงที่ ขับทางไกลสบายขึ้น'],['Reverse Mode','ระบบเกียร์ถอยหลัง ถอยจอดง่าย']]},
  {id:'s45',name:'S45',type:'มอเตอร์ไซค์ไฟฟ้า',brochure:'img/b-s45.jpg',
   colors:[['Ash Green (เขียว)','#7f8c88',null,ph('s45','ash-green',["fl", "l", "fr", "r", "f"])],['Arctic White (ขาว)','#f2f2ef',null,ph('s45','arctic-white',["fl", "l", "fr", "r", "f", "b"])],['Black Thunder (ดำ) Limited','#16171b',null,ph('s45','black-thunder',["fl", "l", "fr", "r", "f", "b"])]],
   vars:[{n:'Standard',reg:92200,ev:75200,ctp:58200,spec:sp('4,500 W','7,500 W','72V 30Ah',95,70)},
@@ -361,6 +377,8 @@ function detail(m){
     <p class="how" id="how"></p><p class="how"><b>ดาวน์ขั้นต่ำขึ้นกับไฟแนนซ์อนุมัติ</b></p></div>
    ${SHOW_PERKS?`<div class="box"><h3>จุดเด่นจาก DECO</h3><div class="perks"><div><b>5 ปี</b><span>รับประกันสูงสุด</span></div><div><b>จดทะเบียน</b><span>ขับบนถนนทั่วไทย</span></div><div><b>0%</b><span>ดาวน์เริ่มต้น</span></div></div></div>`:''}
    <div class="box"><h3 id="specH">สเปก${m.vars[p.vi].n?' '+esc(m.vars[p.vi].n):''}</h3><div id="spec">${specTable(m,p.vi)}</div><h3 style="margin-top:14px">ระบบและความปลอดภัย</h3><div class="chips">${m.feat.map(f=>`<span>${esc(f)}</span>`).join('')}</div></div>
+   ${m.smart?`<div class="box"><h3>ระบบช่วยขับขี่</h3><div class="smart">${m.smart.map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div></div>`:''}
+   ${m.tft?`<div class="box"><h3>หน้าจอ TFT</h3><div class="tftg">${m.tft.imgs.map(([src,c])=>`<figure><img src="${src}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div><ul class="ticks">${m.tft.list.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
    <div class="row"><a class="btn line" href="https://line.me/R/ti/p/${encodeURIComponent(SHOP.line)}">สอบถามทาง LINE</a><button class="btn ghost" data-cmp="${key}" id="cmpBtn" aria-pressed="${on}">${on?'✓ เลือกแล้ว':'+ เปรียบเทียบ'}</button></div>
   </div></div></div>${shop()}`;
 }
