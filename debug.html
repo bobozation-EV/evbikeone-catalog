@@ -1,0 +1,8 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>dbg</title></head><body><pre id="o">running...</pre>
+<script>
+const o=document.getElementById('o'),L=s=>o.textContent+='\n'+s;
+L('UA: '+navigator.userAgent);L('webdriver: '+navigator.webdriver);
+fetch('https://gateway.umami.is/api/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'event',payload:{website:'946e9225-d2c7-4abd-a043-33328bd61fd7',hostname:'evbikeone.pages.dev',url:'/debug-test',title:'debug',language:'th',screen:'390x844',referrer:''}})})
+ .then(async r=>L('send status '+r.status+' body '+(await r.text()))).catch(e=>L('send error '+e));
+fetch('https://evbikeone.pages.dev/').then(r=>r.text()).then(t=>{const m=t.match(/const UMAMI_ID='[^']*'/);L('live page: '+(m?m[0]:'no UMAMI_ID line'))}).catch(e=>L('live fetch error '+e));
+</script></body></html>
