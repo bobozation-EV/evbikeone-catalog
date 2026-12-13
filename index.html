@@ -198,6 +198,10 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 /* ================================================================
    ข้อมูลร้าน — แก้ตรงนี้ที่เดียว
    ================================================================ */
+/* ================================================================
+   ตัวนับผู้เข้าชม (Umami Cloud) — วาง Website ID ระหว่าง '' แล้วตัวนับจะเริ่มทำงาน
+   ================================================================ */
+const UMAMI_ID='';
 const SHOP={
   name:'EV Bike One',
   line:'@evbikeone',
@@ -449,14 +453,24 @@ function toggleCmp(k){
   bar();
 }
 function setTier(t){if(!TIERS[t])return;tier=t;store.set('deco-tier',t)}
+/* นับสถิติ: ดูรุ่นไหน กด LINE กดโทรหาใคร กดแผนที่ */
+const tq=[];let curModel=null;
+function track(n,d){if(window.umami&&umami.track)umami.track(n,d);else if(UMAMI_ID)tq.push([n,d])}
+if(UMAMI_ID){const sc=document.createElement('script');sc.defer=true;sc.src='https://cloud.umami.is/script.js';sc.dataset.websiteId=UMAMI_ID;sc.onload=()=>tq.splice(0).forEach(a=>track(a[0],a[1]));document.head.appendChild(sc)}
 function route(keep){
   const r=location.hash.slice(1)||'home',m=byId(r),app=$('#app');const y=window.scrollY;
+  curModel=m?m.name:null;if(m)track('ดูรุ่น',{'รุ่น':m.name});
   app.innerHTML=r==='compare'?compare():m?detail(m):home();
   if(m)bindDetail(m);
   window.scrollTo(0,keep?y:0);bar();
 }
 document.addEventListener('change',e=>{if(e.target.id==='mf')setMf(+e.target.value)});
 document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href]');
+  if(a){const h=a.getAttribute('href'),from=curModel?'หน้ารุ่น '+curModel:'หน้าแรก/ข้อมูลร้าน';
+    if(h.startsWith('tel:')){const s=SHOP.sales.find(x=>'tel:'+x.tel.replace(/\D/g,'')===h);track('กดโทร',{'โทรหา':s?s.name:h.slice(4),'จากหน้า':from})}
+    else if(h.includes('line.me'))track('กด LINE',{'จากหน้า':from});
+    else if(h===SHOP.map)track('กดแผนที่ร้าน',{'จากหน้า':from});}
   if(e.target.closest('#mfAll')){setMf(0);return}
   const b=e.target.closest('[data-cmp]');if(b){e.preventDefault();toggleCmp(b.dataset.cmp);return}
   const t=e.target.closest('[data-tier]');if(t&&!t.closest('#pbox')){setTier(t.dataset.tier);route(true)}
