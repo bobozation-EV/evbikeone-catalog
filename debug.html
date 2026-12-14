@@ -1,8 +1,0 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ทดสอบตัวนับ</title>
-<script>
-window.__L=[];const of=window.fetch;window.fetch=async(...a)=>{const r=await of(...a);if(String(a[0]).includes('umami')){const t=await r.clone().text();__L.push('ส่งข้อมูล: '+r.status+' '+t);show()}return r};
-function show(){const o=document.getElementById('o');if(o)o.textContent=['UA: '+navigator.userAgent,'umami โหลดแล้ว: '+!!window.umami,...__L].join('\n')}
-</script>
-<script defer src="https://cloud.umami.is/script.js" data-website-id="946e9225-d2c7-4abd-a043-33328bd61fd7" onerror="__L.push('โหลด script ไม่ได้ (อาจโดนตัวบล็อกโฆษณา)');show()"></script>
-</head><body style="font:16px sans-serif;padding:16px"><h3>ทดสอบตัวนับ</h3><pre id="o" style="white-space:pre-wrap">กำลังทดสอบ...</pre>
-<script>setTimeout(show,3000);setTimeout(show,8000)</script></body></html>
